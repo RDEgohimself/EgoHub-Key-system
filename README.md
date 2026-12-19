@@ -65,7 +65,7 @@ No `npm install` is needed — there are no runtime dependencies (Node 20+).
 
 `render.yaml` is included. Create a Render Web Service from this repo with:
 
-- **Root Directory**: `license-server`
+- **Root Directory**: `/` (repository root)
 - **Build Command**: `npm install --omit=dev`
 - **Start Command**: `node server.js`
 - **Health Check Path**: `/health`
