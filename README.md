@@ -71,7 +71,7 @@ No `npm install` is needed — there are no runtime dependencies (Node 20+).
 - **Health Check Path**: `/health`
 - Environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`
 
-The Rust client defaults to `https://egohub-4jly.onrender.com`; override it with the
+The Rust client defaults to `https://egohub-key-system.onrender.com`; override it with the
 `EGOHUB_SERVER_URL` environment variable if your Render URL differs.
 
 ## 5. Rust client
