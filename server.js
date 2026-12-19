@@ -470,9 +470,9 @@ function createServer({ config, store, now = () => Date.now() } = {}) {
       return handleVerify(req, res);
     }
 
-    // Health + info
+    // Health + info (HEAD is allowed so uptime monitors can probe without a body)
     if (pathname === '/health' || pathname === '/') {
-      if (method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed.' });
+      if (method !== 'GET' && method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed.' });
       if (pathname === '/health') {
         return sendJson(res, 200, { status: 'ok', uptime: process.uptime() });
       }

@@ -136,6 +136,14 @@ test('health, info and dashboard static files', async () => {
     assert.equal(info.res.status, 200);
     assert.match(info.json.name, /EgoHub/);
 
+    const headHealth = await fetch(`${base}/health`, { method: 'HEAD' });
+    assert.equal(headHealth.status, 200);
+    assert.equal(await headHealth.text(), '');
+
+    const headInfo = await fetch(`${base}/`, { method: 'HEAD' });
+    assert.equal(headInfo.status, 200);
+    assert.equal(await headInfo.text(), '');
+
     const page = await call(`${base}/admin`);
     assert.equal(page.res.status, 200);
     assert.match(page.text, /Key Dashboard/);
