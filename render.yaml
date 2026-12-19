@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: egohub-license-server
+    runtime: node
+    rootDir: license-server
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ADMIN_SECRET
+        sync: false
+      - key: NODE_VERSION
+        value: "24"

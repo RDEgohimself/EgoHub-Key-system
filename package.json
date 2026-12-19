@@ -1,0 +1,21 @@
+{
+  "name": "egohub-license-server",
+  "version": "3.0.0",
+  "description": "EgoHub license key system: verification API, web admin dashboard and CLI, backed by Supabase",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "egohub",
+    "license",
+    "keys",
+    "supabase"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EgoHub Key Dashboard</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <section id="login-view" class="login-view" hidden>
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="brand"><span class="brand-mark">&#128009;</span> EGOHUB</div>
+      <h1>Key Dashboard</h1>
+      <p class="muted">Enter the admin secret to manage license keys.</p>
+      <label for="secret">Admin secret</label>
+      <input id="secret" name="secret" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary btn-block">Unlock dashboard</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">&#128009;</span> EGOHUB <span class="brand-sub">Key Dashboard</span></div>
+      <button id="logout-btn" class="btn btn-ghost" type="button">Sign out</button>
+    </header>
+
+    <section class="stats" id="stats" aria-label="Key statistics">
+      <div class="stat-card"><span class="stat-label">Total keys</span><span class="stat-value" id="stat-total">0</span></div>
+      <div class="stat-card stat-ok"><span class="stat-label">Active</span><span class="stat-value" id="stat-active">0</span></div>
+      <div class="stat-card"><span class="stat-label">Linked devices</span><span class="stat-value" id="stat-bound">0</span></div>
+      <div class="stat-card stat-warn"><span class="stat-label">Expiring in 7d</span><span class="stat-value" id="stat-expiring">0</span></div>
+      <div class="stat-card stat-err"><span class="stat-label">Suspended</span><span class="stat-value" id="stat-revoked">0</span></div>
+      <div class="stat-card stat-muted"><span class="stat-label">Expired</span><span class="stat-value" id="stat-expired">0</span></div>
+    </section>
+
+    <section class="panel create-panel">
+      <div class="panel-head">
+        <h2>Create keys</h2>
+      </div>
+      <form id="generate-form" class="gen-form">
+        <label>How many
+          <input id="gen-count" type="number" min="1" max="100" value="1" required>
+        </label>
+        <label>Days valid <span class="label-note">0 = forever</span>
+          <input id="gen-days" type="number" min="0" max="3650" value="30" required>
+        </label>
+        <div class="quick-days" role="group" aria-label="Validity presets">
+          <button type="button" class="chip" data-days="1">1d</button>
+          <button type="button" class="chip" data-days="7">7d</button>
+          <button type="button" class="chip" data-days="30">30d</button>
+          <button type="button" class="chip" data-days="90">90d</button>
+          <button type="button" class="chip" data-days="365">1y</button>
+          <button type="button" class="chip" data-days="0">Forever</button>
+        </div>
+        <label class="grow">Note <span class="label-note">optional</span>
+          <input id="gen-note" type="text" maxlength="200" placeholder="customer / batch">
+        </label>
+        <button class="btn btn-primary" type="submit">Create keys</button>
+      </form>
+      <p class="hint">Keys lock to the first device that activates them. Use <strong>Forever</strong> (0 days) for a non-expiring key.</p>
+      <div id="generated-wrap" class="generated" hidden>
+        <div class="generated-head">
+          <strong>Created keys</strong>
+          <button id="copy-generated" class="btn btn-ghost btn-sm" type="button">Copy all</button>
+        </div>
+        <ul id="generated-list" class="generated-list"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Keys <span id="keys-count" class="count-pill">0</span></h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search key, note, device…" aria-label="Search keys">
+          <select id="filter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="revoked">Suspended</option>
+            <option value="expired">Expired</option>
+            <option value="bound">Linked device</option>
+            <option value="unbound">Unlinked</option>
+            <option value="expiring">Expiring soon</option>
+          </select>
+          <button id="refresh-btn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="keys-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Status</th>
+              <th>Expires</th>
+              <th>Device</th>
+              <th>Note</th>
+              <th>Created</th>
+              <th>Last used</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="keys-body"></tbody>
+        </table>
+        <p id="empty-state" class="empty" hidden>No keys yet. Create one above.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
